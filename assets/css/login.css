@@ -1,0 +1,609 @@
+/*
+ * FintLink login screen.
+ *
+ * Loaded only when "登录页美化" is enabled under Settings → FintLink 主题设置.
+ * The design intentionally mirrors the front-end tokens (pink accent, soft
+ * gray canvas, sharp corners) while giving the standalone login form a
+ * light glass card.
+ */
+
+:root {
+	--fintlink-login-bg: none;
+}
+
+body.login {
+	--lk-card: rgba(255, 255, 255, 0.92);
+	--lk-card-border: rgba(255, 255, 255, 0.85);
+	--lk-heading: #26282b;
+	--lk-text: #4e5358;
+	--lk-muted: #8a8f98;
+	--lk-input: #f6f7f9;
+	--lk-input-border: #e4e7eb;
+	--lk-shadow: 0 24px 70px rgba(70, 50, 90, 0.14), 0 2px 8px rgba(70, 50, 90, 0.06);
+	--lk-bg-gradient: linear-gradient(120deg, #eef7ff 0%, #f7fbff 48%, #e7f2ff 100%);
+	--lk-glow-1: rgba(59, 130, 246, 0.2);
+	--lk-glow-2: rgba(147, 197, 253, 0.3);
+	--lk-theme: #f04494;
+	--lk-theme-light: #ff6aa8;
+	--lk-theme-shadow: rgba(240, 68, 148, 0.26);
+	--lk-btn-start: #3b82f6;
+	--lk-btn-end: #38bdf8;
+	--lk-btn-solid: #3b82f6;
+	--lk-btn-shadow: rgba(56, 189, 248, 0.34);
+	--lk-btn-focus: rgba(56, 189, 248, 0.28);
+	--lk-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+	--wp-admin-theme-color: #f04494;
+	--wp-admin-theme-color-darker-10: #d92f7d;
+	--wp-admin-theme-color-darker-20: #c2256a;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	min-height: 100vh;
+	margin: 0;
+	padding: 48px 20px;
+	background-color: #eef7ff;
+	background-image: var(--lk-bg-gradient), var(--fintlink-login-bg);
+	background-position: center;
+	background-size: cover;
+	background-attachment: fixed;
+	color: var(--lk-text);
+	font-family: var(--lk-font);
+	font-size: 14px;
+	line-height: 1.65;
+}
+
+html.fintlink-login-dark body.login {
+	--lk-card: rgba(38, 39, 42, 0.92);
+	--lk-card-border: rgba(255, 255, 255, 0.08);
+	--lk-heading: #f8fafc;
+	--lk-text: #d5d9df;
+	--lk-muted: #9298a1;
+	--lk-input: #2c2d30;
+	--lk-input-border: #3d3f44;
+	--lk-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+	--lk-bg-gradient: linear-gradient(120deg, rgba(28, 29, 32, 0.95), rgba(34, 35, 38, 0.9) 48%, rgba(29, 31, 37, 0.95));
+	--lk-glow-1: rgba(240, 68, 148, 0.18);
+	--lk-glow-2: rgba(80, 120, 255, 0.16);
+	background-color: #232427;
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not(.fintlink-login-light) body.login {
+		--lk-card: rgba(38, 39, 42, 0.92);
+		--lk-card-border: rgba(255, 255, 255, 0.08);
+		--lk-heading: #f8fafc;
+		--lk-text: #d5d9df;
+		--lk-muted: #9298a1;
+		--lk-input: #2c2d30;
+		--lk-input-border: #3d3f44;
+		--lk-shadow: 0 24px 70px rgba(0, 0, 0, 0.42), 0 2px 8px rgba(0, 0, 0, 0.28);
+		--lk-bg-gradient: linear-gradient(120deg, rgba(28, 29, 32, 0.95), rgba(34, 35, 38, 0.9) 48%, rgba(29, 31, 37, 0.95));
+		--lk-glow-1: rgba(240, 68, 148, 0.18);
+		--lk-glow-2: rgba(80, 120, 255, 0.16);
+		background-color: #232427;
+		color-scheme: dark;
+	}
+}
+
+/* Custom background images get a lighter overlay so they stay visible. */
+body.login.fintlink-login-has-bg {
+	background-image: linear-gradient(120deg, rgba(238, 247, 255, 0.72), rgba(247, 251, 255, 0.62) 48%, rgba(231, 242, 255, 0.72)), var(--fintlink-login-bg);
+}
+
+html.fintlink-login-dark body.login.fintlink-login-has-bg {
+	background-image: linear-gradient(120deg, rgba(24, 25, 28, 0.78), rgba(30, 31, 34, 0.68) 48%, rgba(26, 28, 34, 0.78)), var(--fintlink-login-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not(.fintlink-login-light) body.login.fintlink-login-has-bg {
+		background-image: linear-gradient(120deg, rgba(24, 25, 28, 0.78), rgba(30, 31, 34, 0.68) 48%, rgba(26, 28, 34, 0.78)), var(--fintlink-login-bg);
+	}
+}
+
+/* Decorative glows behind the card. */
+body.login::before,
+body.login::after {
+	content: "";
+	position: fixed;
+	z-index: 0;
+	border-radius: 50%;
+	pointer-events: none;
+}
+
+body.login::before {
+	top: -180px;
+	right: -140px;
+	width: 480px;
+	height: 480px;
+	background: radial-gradient(circle, var(--lk-glow-1), transparent 68%);
+}
+
+body.login::after {
+	bottom: -220px;
+	left: -160px;
+	width: 520px;
+	height: 520px;
+	background: radial-gradient(circle, var(--lk-glow-2), transparent 68%);
+}
+
+/* ---------------------------------------------------------------
+ * Card
+ * ------------------------------------------------------------- */
+.login #login {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	max-width: 420px;
+	margin: 0;
+	padding: 40px 36px 30px;
+	background: var(--lk-card);
+	border: 1px solid var(--lk-card-border);
+	border-radius: 0;
+	box-shadow: var(--lk-shadow);
+	backdrop-filter: blur(20px) saturate(150%);
+	-webkit-backdrop-filter: blur(20px) saturate(150%);
+	box-sizing: border-box;
+}
+
+.login #login form {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+
+.login-action-confirm_admin_email #login {
+	max-width: 650px;
+}
+
+.login.interim-login {
+	padding: 12px;
+}
+
+.login.interim-login #login {
+	padding: 24px;
+}
+
+/* Hide the default WordPress logo; the brand block replaces it. */
+.login h1.wp-login-logo {
+	display: none;
+}
+
+/* ---------------------------------------------------------------
+ * Brand block
+ * ------------------------------------------------------------- */
+.fintlink-login-brand {
+	margin: 0 0 26px;
+	text-align: center;
+}
+
+.fintlink-login-brand__mark {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 58px;
+	height: 58px;
+	margin-bottom: 16px;
+	background: linear-gradient(135deg, var(--lk-theme) 0%, var(--lk-theme-light) 100%);
+	box-shadow: 0 12px 26px var(--lk-theme-shadow);
+	color: #fff;
+	border-radius: 0;
+}
+
+.fintlink-login-brand__mark svg {
+	width: 26px;
+	height: 26px;
+}
+
+.fintlink-login-brand__mark--logo {
+	padding: 9px;
+	background: #fff;
+	border: 1px solid var(--lk-input-border);
+	box-shadow: 0 10px 24px rgba(70, 50, 90, 0.12);
+}
+
+.fintlink-login-brand__logo {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 100%;
+	object-fit: contain;
+}
+
+.fintlink-login-brand__title {
+	margin: 0 0 8px;
+	color: var(--lk-heading);
+	font-size: 23px;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+}
+
+.fintlink-login-brand__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.fintlink-login-brand__title a:hover,
+.fintlink-login-brand__title a:focus {
+	color: var(--lk-theme);
+}
+
+.fintlink-login-brand__desc {
+	margin: 0;
+	color: var(--lk-muted);
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------
+ * Form fields
+ * ------------------------------------------------------------- */
+.login form p {
+	margin: 0 0 18px;
+}
+
+#login form p {
+	margin: 0 0 18px;
+}
+
+.login form label {
+	display: block;
+	margin: 0 0 8px;
+	color: var(--lk-text);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"],
+.login input[type="url"],
+.login input[type="tel"],
+.login input[type="number"],
+.login form .input {
+	width: 100%;
+	height: 46px;
+	margin: 0;
+	padding: 10px 14px;
+	background: var(--lk-input);
+	border: 1px solid var(--lk-input-border);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--lk-text);
+	font-family: inherit;
+	font-size: 14px;
+	line-height: 1.4;
+	outline: none;
+	transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus,
+.login input[type="url"]:focus,
+.login input[type="tel"]:focus,
+.login input[type="number"]:focus,
+.login form .input:focus {
+	background: var(--lk-card);
+	border-color: var(--lk-theme);
+	box-shadow: 0 0 0 3px rgba(240, 68, 148, 0.14);
+	color: var(--lk-heading);
+}
+
+.login form .forgetmenot {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	float: none;
+	min-height: 0;
+	margin: 2px 0 22px;
+}
+
+.login form .forgetmenot label {
+	display: inline;
+	margin: 0;
+	font-weight: 400;
+	color: var(--lk-muted);
+}
+
+.login input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	margin: -2px 6px 0 0;
+	background: var(--lk-input);
+	border: 1px solid var(--lk-input-border);
+	border-radius: 0;
+	box-shadow: none;
+	accent-color: var(--lk-theme);
+	vertical-align: middle;
+}
+
+.login input[type="checkbox"]:checked {
+	background: var(--lk-theme);
+	border-color: var(--lk-theme);
+}
+
+.login input.password-input {
+	font-family: inherit;
+	letter-spacing: 0.02em;
+}
+
+.login .wp-pwd .button.wp-hide-pw {
+	top: 0;
+	height: 46px;
+	min-height: 46px;
+	border-radius: 0;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	color: var(--lk-muted);
+}
+
+.login .wp-pwd .button.wp-hide-pw:hover,
+.login .wp-pwd .button.wp-hide-pw:focus {
+	color: var(--lk-theme);
+	box-shadow: none;
+}
+
+/* ---------------------------------------------------------------
+ * Submit button
+ * ------------------------------------------------------------- */
+.login .submit {
+	margin: 0;
+}
+
+.login form p.submit {
+	margin: 0;
+}
+
+#login form p.submit {
+	margin: 0;
+}
+
+.wp-core-ui.login .button-primary,
+.login .button-primary {
+	float: none;
+	width: 100%;
+	height: 47px;
+	padding: 0 18px;
+	background: linear-gradient(135deg, var(--lk-btn-start) 0%, var(--lk-btn-end) 100%);
+	border: 0;
+	border-radius: 0;
+	box-shadow: 0 10px 22px var(--lk-btn-shadow);
+	color: #fff;
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-decoration: none;
+	text-shadow: none;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.wp-core-ui.login .button-primary:hover,
+.login .button-primary:hover {
+	background: linear-gradient(135deg, var(--lk-btn-start) 0%, var(--lk-btn-end) 100%);
+	box-shadow: 0 14px 28px var(--lk-btn-shadow);
+	color: #fff;
+	filter: brightness(1.04);
+	transform: translateY(-1px);
+}
+
+.wp-core-ui.login .button-primary:focus,
+.login .button-primary:focus {
+	background: linear-gradient(135deg, var(--lk-btn-start) 0%, var(--lk-btn-end) 100%);
+	box-shadow: 0 0 0 3px var(--lk-btn-focus), 0 10px 22px var(--lk-btn-shadow);
+	color: #fff;
+	outline: none;
+}
+
+.wp-core-ui.login .button-primary:active,
+.login .button-primary:active {
+	transform: translateY(0);
+}
+
+/* ---------------------------------------------------------------
+ * Notices
+ * ------------------------------------------------------------- */
+.login .message,
+.login .success,
+.login #login_error,
+.login .notice {
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	background: var(--lk-input);
+	border: 0;
+	border-left: 3px solid var(--lk-theme);
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--lk-text);
+	font-size: 13px;
+	line-height: 1.65;
+}
+
+.login .message p,
+.login #login_error p,
+.login .notice p {
+	margin: 0;
+}
+
+.login #login_error {
+	background: rgba(229, 72, 77, 0.08);
+	border-left-color: #e5484d;
+	color: #a52e33;
+}
+
+.login .message,
+.login .success {
+	background: rgba(34, 197, 94, 0.08);
+	border-left-color: #22c55e;
+	color: #1f6b3b;
+}
+
+html.fintlink-login-dark .login #login_error {
+	color: #ff9b9f;
+}
+
+html.fintlink-login-dark .login .message,
+html.fintlink-login-dark .login .success {
+	color: #86e3a6;
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not(.fintlink-login-light) .login #login_error {
+		color: #ff9b9f;
+	}
+
+	html:not(.fintlink-login-light) .login .message,
+	html:not(.fintlink-login-light) .login .success {
+		color: #86e3a6;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Footer links and language switcher
+ * ------------------------------------------------------------- */
+.login #nav,
+.login #backtoblog {
+	margin: 18px 0 0;
+	padding: 0;
+	text-align: center;
+	font-size: 13px;
+	line-height: 1.6;
+}
+
+.login #nav {
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--lk-input-border);
+}
+
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-page-link a {
+	color: var(--lk-muted);
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.login #nav a:hover,
+.login #nav a:focus,
+.login #backtoblog a:hover,
+.login #backtoblog a:focus,
+.login .privacy-policy-page-link a:hover,
+.login .privacy-policy-page-link a:focus {
+	color: var(--lk-theme);
+}
+
+.login .privacy-policy-page-link {
+	margin: 12px 0 0;
+	text-align: center;
+	font-size: 12px;
+}
+
+.login .language-switcher {
+	position: static;
+	z-index: 1;
+	margin: 0;
+	padding: 0;
+	text-align: center;
+}
+
+.login .language-switcher form {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 6px 10px;
+	background: var(--lk-card);
+	border: 1px solid var(--lk-card-border);
+	border-radius: 0;
+	box-shadow: 0 6px 18px rgba(70, 50, 90, 0.08);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+}
+
+.login .language-switcher label {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.login .language-switcher select {
+	margin: 0;
+	padding: 4px 26px 4px 8px;
+	background-color: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--lk-muted);
+	font-family: inherit;
+	font-size: 12px;
+}
+
+.login .language-switcher select:focus {
+	border: 0;
+	box-shadow: 0 0 0 2px rgba(240, 68, 148, 0.2);
+	color: var(--lk-heading);
+	outline: none;
+}
+
+.login .language-switcher .button {
+	min-height: 0;
+	padding: 3px 10px;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	color: var(--lk-btn-solid);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.login .language-switcher .button:hover {
+	background: rgba(56, 189, 248, 0.12);
+	color: var(--lk-btn-solid);
+}
+
+/* ---------------------------------------------------------------
+ * Motion and small screens
+ * ------------------------------------------------------------- */
+@media (max-width: 480px) {
+	body.login {
+		padding: 28px 16px;
+		background-attachment: scroll;
+	}
+
+	.login #login {
+		padding: 30px 22px 24px;
+		border-radius: 0;
+	}
+
+	.fintlink-login-brand__title {
+		font-size: 20px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.login *,
+	body.login *::before,
+	body.login *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}

@@ -1,0 +1,4 @@
+# 发布压缩包时排除仓库自身文件
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore

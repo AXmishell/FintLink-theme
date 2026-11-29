@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  release:
+    types: [published, prereleased]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Package theme and attach to release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build theme zip
+        id: package
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+
+          ZIP_NAME="fintlink-theme-${TAG}.zip"
+          git archive \
+            --format=zip \
+            --prefix="fintlink-theme/" \
+            --output="${ZIP_NAME}" \
+            HEAD
+
+          echo "zip_name=${ZIP_NAME}" >> "${GITHUB_OUTPUT}"
+          echo "Created ${ZIP_NAME} ($(du -h "${ZIP_NAME}" | cut -f1))"
+
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+          ZIP_NAME: ${{ steps.package.outputs.zip_name }}
+        run: |
+          set -euo pipefail
+          gh release upload "${TAG}" "${ZIP_NAME}" --clobber

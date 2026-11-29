@@ -1,0 +1,20 @@
+/*
+Theme Name: FintLink-theme
+Theme URI: https://example.com/themes/fintlink-theme
+Author: FintLink Studio
+Author URI: https://example.com
+Description: 面向博客与资讯站的混合主题：经典 PHP 模板负责页面渲染，同时完整接入区块编辑器（theme.json 设计令牌、编辑器样式、区块样式与区块 Pattern）。
+Version: 1.0.0
+Requires at least: 7.0
+Tested up to: 7.1
+Requires PHP: 8.1
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fintlink-theme
+Tags: blog, news, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, wide-blocks, block-styles, editor-style, right-sidebar, two-columns
+*/
+
+/*
+ * 说明：本文件仅存放主题元信息。实际样式位于
+ * assets/css/main.css（前台）与 assets/css/editor.css（编辑器）。
+ */

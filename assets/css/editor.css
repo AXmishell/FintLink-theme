@@ -1,0 +1,77 @@
+/*
+ * FintLink editor styles.
+ *
+ * theme.json 已提供颜色、字体、间距等设计令牌，这里只补充
+ * 编辑器画布中需要与前台保持一致的排版细节。
+ */
+
+.editor-styles-wrapper {
+	font-family: var(--wp--preset--font-family--sans);
+	font-size: var(--wp--preset--font-size--medium);
+	line-height: 1.75;
+	color: var(--wp--preset--color--ink);
+	background: var(--wp--preset--color--base);
+}
+
+.editor-styles-wrapper .wp-block-post-title,
+.editor-styles-wrapper .editor-post-title__input {
+	font-family: var(--wp--preset--font-family--serif);
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.editor-styles-wrapper .wp-block {
+	max-width: var(--wp--style--global--content-size, 720px);
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: var(--wp--style--global--wide-size, 1140px);
+}
+
+.editor-styles-wrapper .wp-block[data-align="full"] {
+	max-width: none;
+}
+
+.editor-styles-wrapper .wp-block-quote {
+	border-left: 4px solid var(--wp--preset--color--primary);
+	padding-left: var(--wp--preset--spacing--40);
+}
+
+.editor-styles-wrapper .wp-block-quote.is-style-bordered {
+	padding: 1rem 1.25rem;
+	background: var(--wp--preset--color--subtle);
+	border: 1px solid var(--wp--preset--color--border);
+	border-left: 4px solid var(--wp--preset--color--primary);
+	border-radius: 0;
+}
+
+.editor-styles-wrapper .wp-block-button.is-style-outline .wp-block-button__link {
+	background: transparent;
+	border: 1px solid currentColor;
+	color: #2563eb;
+}
+
+.editor-styles-wrapper .wp-block-list.is-style-checkmark {
+	padding-left: 0;
+	list-style: none;
+}
+
+.editor-styles-wrapper .wp-block-list.is-style-checkmark > li {
+	position: relative;
+	padding-left: 1.6em;
+}
+
+.editor-styles-wrapper .wp-block-list.is-style-checkmark > li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
+	color: var(--wp--preset--color--primary);
+	font-weight: 700;
+}
+
+.editor-styles-wrapper .wp-block-image figcaption,
+.editor-styles-wrapper .wp-block-table figcaption {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+	text-align: center;
+}
